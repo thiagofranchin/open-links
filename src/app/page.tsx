@@ -36,14 +36,29 @@ export default function Home() {
 
       <div className="flex min-h-screen flex-col items-center justify-center max-w-147 mx-auto px-6">
         <div className={`my-6 items-center flex flex-col ${textColor}`}>
-        <Image
-          src="/avatar.png"
-          alt="Avatar"
-          width={112}
-          height={112}
-          className={`rounded-full border-2 ${borderColor}`}
-        />
-        <p className="mt-2">@thiagofranchin</p>      
+          <div
+            className={`relative h-28 w-28 overflow-hidden rounded-full border-2 ${borderColor}`}
+          >
+            <Image
+              src="/avatar-light.png"
+              alt="Avatar no tema claro"
+              fill
+              sizes="112px"
+              className={`object-cover transition-opacity duration-700 ease-in-out ${
+                isDarkTheme ? "opacity-0" : "opacity-100"
+              }`}
+            />
+            <Image
+              src="/avatar.png"
+              alt="Avatar no tema escuro"
+              fill
+              sizes="112px"
+              className={`object-cover transition-opacity duration-700 ease-in-out ${
+                isDarkTheme ? "opacity-100" : "opacity-0"
+              }`}
+            />
+          </div>
+          <p className="mt-2">@thiagofranchin</p>      
         </div>
         <Switch
           checked={!isDarkTheme}
