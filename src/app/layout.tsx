@@ -27,20 +27,7 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${geistMono.variable} h-full antialiased dark`}
     >
-      <body
-        className="
-          min-h-screen
-          bg-[url('/bg-mobile-light.png')]
-          md:bg-[url('/bg-desktop-light.png')]
-          dark:bg-[url('/bg-mobile.png')]
-          dark:md:bg-[url('/bg-desktop.png')]
-          bg-cover
-          bg-center
-          bg-no-repeat
-        "
-      >
-        {children}
-      </body>
+      <body className="min-h-screen">{children}</body>
     </html>
   );
 }
