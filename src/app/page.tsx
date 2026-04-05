@@ -1,65 +1,87 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+import { Switch } from "@/components/ui/switch";
+import { Candy, Bone, Banana, Balloon, Moon, Sun } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
+
+import { Cta } from "@/app/components/cta";
 
 export default function Home() {
+  const [isDarkTheme, setIsDarkTheme] = useState(true);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", isDarkTheme);
+  }, [isDarkTheme]);
+
+  const textColor = isDarkTheme ? "text-white" : "text-black";
+  const borderColor = isDarkTheme ? "border-white" : "border-black";
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <div className="flex min-h-screen flex-col items-center justify-center max-w-147 mx-auto px-6">
+      <div className={`my-6 items-center flex flex-col ${textColor}`}>
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+          src="/avatar.png"
+          alt="Avatar"
+          width={112}
+          height={112}
+          className={`rounded-full border-2 ${borderColor}`}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        <p className="mt-2">@thiagofranchin</p>      
+      </div>
+      <Switch
+        checked={!isDarkTheme}
+        onCheckedChange={(checked) => setIsDarkTheme(!checked)}
+        className="mt-2 cursor-pointer"
+        thumbIcon={isDarkTheme ? <Moon className="size-4" /> : <Sun className="size-4" />}
+      />
+      <div className="flex flex-col gap-1 my-6 w-full">
+        <Cta 
+          label="Inscreva-se no meu canal"   
+          href={"https://www.youtube.com/@ThiagoFranchin"}
+          externalLink
+          isDarkTheme={isDarkTheme}
+        />
+        <Cta 
+          label="Conheça o meu blog"   
+          href={"https://site-blog-ex.vercel.app/blog"}
+          externalLink
+          isDarkTheme={isDarkTheme}
+        />
+        <Cta 
+          label="Veja o meu portfólio"   
+          href={"https://site-blog-ex.vercel.app"}
+          externalLink
+          isDarkTheme={isDarkTheme}
+        />
+        <Cta 
+          label="Conheça meus projetos"   
+          href={"https://github.com/thiagofranchin"}
+          externalLink
+          isDarkTheme={isDarkTheme}
+        />
+      </div>
+      <div className={`flex flex-row gap-6 py-6 ${textColor}`}>
+        <Link href="#"><Candy className="mr-2" /></Link>
+        <Link href="#"><Bone className="mr-2" /></Link>
+        <Link href="#"><Banana className="mr-2" /></Link>
+        <Link href="#"><Balloon className="mr-2" /></Link>
+      </div>
+      <footer className={`flex items-center mt-4 ${textColor}`}>        
+        <p className="mt-6">
+          Feito com ❤️ por 
+          <Link 
+            href="https://www.linkedin.com/in/thiagofranchin/" 
+            target="_blank" 
+            className="underline ml-1"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+            Thiago Franchin
+          </Link>         
+          
+        </p>
+      </footer>
     </div>
   );
 }
