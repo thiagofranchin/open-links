@@ -13,8 +13,53 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Open Links",
-  description: "Links mais usados para acessar seus sites favoritos",
+  metadataBase: new URL("https://open-links.vercel.app"),
+  title: {
+    default: "Open Links",
+    template: "%s | Open Links",
+  },
+  description:
+    "Open Links e uma landing page de links pessoais com visual moderno, tema claro e escuro, e acesso rapido aos principais canais de Thiago Franchin.",
+  keywords: [
+    "open links",
+    "link na bio",
+    "portfolio",
+    "thiago franchin",
+    "landing page",
+    "next.js",
+  ],
+  authors: [{ name: "Thiago Franchin" }],
+  creator: "Thiago Franchin",
+  publisher: "Thiago Franchin",
+  applicationName: "Open Links",
+  category: "portfolio",
+  robots: {
+    index: true,
+    follow: true,
+  },
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: "/",
+    siteName: "Open Links",
+    title: "Open Links",
+    description:
+      "Uma pagina de links pessoais com acesso rapido ao canal, blog, portfolio e projetos de Thiago Franchin.",
+  },
+  twitter: {
+    card: "summary",
+    title: "Open Links",
+    description:
+      "Landing page de links pessoais com tema claro e escuro e acesso rapido aos principais canais.",
+  },
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
 };
 
 export default function RootLayout({
@@ -24,7 +69,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="pt-BR"
       className={`${inter.variable} ${geistMono.variable} h-full antialiased dark`}
     >
       <body className="min-h-screen">{children}</body>
